@@ -1,41 +1,47 @@
 # NYC 311 Service Request Backlog & Resolution Dashboard
 
-## Project question
+## Question
 
-Of requests opened in October 2026, which DSNY service categories had the largest backlog at month end, which took longest to close, and what should an operations manager investigate first? This public service request project demonstrates data cleaning, reporting, and checking that results agree across Excel, SQLite, and Tableau. It is not HR data.
+For NYC Department of Sanitation requests opened in Queens during October 2026, which problem categories had the largest backlog at month-end, how long did valid closed requests take, and what should an operations manager investigate first?
 
-## Data and filters
+This public service-request analysis demonstrates transferable skills in data cleaning, reporting, and checking that metrics agree across Excel, SQLite, and Tableau. It uses no HR data.
+
+## Dataset and scope
 
 - Source: [NYC 311 Service Requests from 2020 to Present](https://data.nyc.gov/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9)
-- Scope: requests created from October 1 through October 31, 2026; Borough = QUEENS; Agency = DSNY.
-- Extract: 6,895 records and six fields only: request ID, created date, closed date, agency, borough, and problem category. No addresses, coordinates, or free text are included.
-- Month-end cutoff: November 1, 2026 at 00:00, exclusive.
+- Filters: created October 1–31, 2026; borough Queens; agency DSNY
+- Included fields: request ID, created date, closed date, agency, borough, and problem category
+- The portfolio extract excludes addresses, coordinates, and free-text fields.
 
 ## Metric definitions
 
-- **Requests opened:** distinct October request IDs in the filtered extract.
-- **October request backlog at month end:** October requests with no close timestamp or a close timestamp on or after November 1, 2026. This is the backlog of requests opened in October, not DSNY's entire backlog.
-- **Average days to close:** elapsed days from creation to close, using only valid October requests closed before November 1. Show the number of eligible requests alongside the average.
-- **Weekly incoming volume:** count of October requests grouped by Monday-starting week.
+- **Requests opened:** distinct request IDs created during October 2026.
+- **Month-end backlog:** October cohort requests with no close timestamp or a close timestamp on or after November 1, 2026 at 00:00. This is the backlog of October requests, not DSNY’s entire backlog.
+- **Average days to close:** mean elapsed days from creation to closure for valid requests closed before the exclusive November 1 cutoff. Open requests and invalid negative durations are excluded; the count included is shown.
+- **Weekly requests opened:** distinct request IDs grouped by Monday week start.
 
-## Verified finding
+## Verified findings
 
-SQLite reports 6,895 requests opened and 615 in the October request backlog at the cutoff. Tableau's sum of the `Month End Backlog` field also shows 615. Graffiti is the largest backlog category at 183 requests. It has a 5.66 day average close time among 54 valid requests closed before the cutoff.
+The dashboard shows **6,895** October requests and **615** still open at the cutoff. **6,280** valid requests closed before the cutoff, averaging **2.14 days** to close. The weekly totals shown (743, 1,563, 1,430, 1,603, and 1,556) sum to 6,895. Graffiti has the largest category backlog at **183** requests.
 
 ## Recommendation
 
-Investigate Graffiti first: review the oldest still-open October requests and check whether routing, assignment capacity, or repeat handoffs are contributing to its larger backlog and longer observed close time. The category averages alone do not identify the cause.
+Investigate the Graffiti queue first because it has the largest October cohort backlog. Review staffing, assignment age, and closure flow for that category, then compare with Dirty Condition and Illegal Dumping.
 
 ## Limitation
 
-This is a single-month, single-agency, single-borough slice. Requests opened before October are excluded from the backlog measure, so the result cannot describe the agency's total open workload. The close-time average also excludes requests still open or closed on/after the cutoff.
+This is one month, one borough, and one agency. Month-end backlog measures only requests opened in October; it does not represent all requests DSNY had open on November 1. The average excludes requests still open at the cutoff and those closed at or after it.
 
-## Project status and files
+## Dashboard
 
-The Tableau backlog-by-category view is built and its 615 total has been checked against SQLite. The weekly line chart, KPI cards, full dashboard, and dashboard screenshot still need to be completed and cross-checked. This project is not complete or published.
+![NYC 311 October 2026 dashboard](NYC_311_Oct2026_Dashboard.png)
 
-- `NYC_311_Oct2026_Cleaned.csv` — filtered six-column extract.
-- `NYC_311_Oct2026_Analysis.xlsx` — Excel cleaned data and pivot cross-check.
-- `nyc_311_analysis.sql` — SQLite schema and analysis queries.
-- `NYC_311_Oct2026.sqlite` — SQLite database.
-- `NYC_311_Oct2026_Dashboard_Draft.twbx` — local Tableau draft.
+## Project files
+
+- `NYC_311_Oct2026_Cleaned.csv` — filtered six-field extract
+- `NYC_311_Oct2026_Analysis.xlsx` — Excel cleaning checks and pivot cross-check
+- `NYC_311_Oct2026.sqlite` — SQLite analysis database
+- `nyc_311_analysis.sql` — documented queries
+- `NYC_311_Oct2026_Dashboard.png` — dashboard screenshot
+- `NYC_311_Oct2026_Dashboard_Draft.twbx` — Tableau workbook draft
+
