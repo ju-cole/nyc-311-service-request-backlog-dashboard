@@ -43,5 +43,4 @@ This is one month, one borough, and one agency. Month-end backlog measures only 
 - `NYC_311_Oct2026.sqlite` — SQLite analysis database
 - `nyc_311_analysis.sql` — documented queries
 - `NYC_311_Oct2026_Dashboard.png` — dashboard screenshot
-- `NYC_311_Oct2026_Dashboard_Draft.twbx` — Tableau workbook draft
 
