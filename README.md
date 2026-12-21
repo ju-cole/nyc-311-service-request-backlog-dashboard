@@ -39,7 +39,7 @@ This is one month, one borough, and one agency. Month-end backlog measures only 
 ## Project files
 
 - `NYC_311_Oct2026_Cleaned.csv` — filtered six-field extract
-- `NYC_311_Oct2026_Analysis.xlsx` — Excel cleaning checks and pivot cross-check
+- `NYC_311_Oct2026_Analysis.xlsx` — six-field Excel data and formula-based backlog cross-check
 - `NYC_311_Oct2026.sqlite` — SQLite analysis database
 - `nyc_311_analysis.sql` — documented queries
 - `NYC_311_Oct2026_Dashboard.png` — dashboard screenshot
